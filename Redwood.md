@@ -26,6 +26,13 @@ That builds a tar archive and docker image of the server. For example, in dcc-st
 
 The docker image and tar archive are tagged with the the project version as defined in _pom.xml_.
 
+## Debugging
+You can remote debug the redwood servers as they run in the docker container.
+
+To do this, `exec` into the container, `cd $(which dcc-storage-server)/../conf`, edit the _wrapper.conf_ file to specify java remote debugging options (_-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=n_).
+
+Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the container's port 8000 and start a remote debugging session in your ide pointing to that port.
+
 ## Release Process
 
 You should follow the hubflow release process.
