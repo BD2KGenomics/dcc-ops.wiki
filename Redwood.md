@@ -32,4 +32,4 @@ You should follow the hubflow release process.
 
 Once all tests pass and the code is ready for release, update the project version by running `./mvnw versions:set -DnewVersion=1.2.3` (replace '1.2.3' as appropriate). This should be committed on the release branch just before finishing the release.
 
-Then finish the release with hubflow and update the project version to the next SNAPSHOT (e.g. `./mvnw versions:set -DnewVersion=1.2.4-SNAPSHOT` with '1.2.4' replaces as appropriate).
+Then finish the release with hubflow and update the project version to the next SNAPSHOT (e.g. `./mvnw versions:set -DnewVersion=1.2.4-SNAPSHOT` with '1.2.4' replaced as appropriate).
