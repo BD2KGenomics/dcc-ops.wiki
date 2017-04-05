@@ -29,7 +29,7 @@ The docker image and tar archive are tagged with the the project version as defi
 ## Debugging
 You can remote debug the redwood servers as they run in the docker container.
 
-To do this, `exec` into the container, `cd $(which dcc-storage-server)/../conf`, edit the _wrapper.conf_ file to specify java remote debugging options (_-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=n_).
+To do this, `exec` into the container, `cd $(which dcc-storage-server)/../conf`, edit the _wrapper.conf_ file to specify java remote debugging options (_-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=n_), and restart the java process with `dcc-storage-server restart`. Similar steps work for _dcc-auth_ and _dcc-metadata_.
 
 Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the container's port 8000 and start a remote debugging session in your ide pointing to that port.
 
