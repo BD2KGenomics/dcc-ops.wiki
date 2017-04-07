@@ -33,6 +33,22 @@ To do this, `exec` into the container, `cd $(which dcc-storage-server)/../conf`,
 
 Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the container's port 8000 and start a remote debugging session in your ide pointing to that port.
 
+## Inspect the databases
+All redwood state is stored in the configured S3 bucket, the redwood-auth-db, and the redwood-metadata-db
+
+### redwood-metadata-db
+MongoDB instance that tracks bundle id, file id, filename, etc.
+
+Simple connection:
+```
+$ docker exec -it redwood-metadata-db mongo dcc-metadata
+```
+
+Find all records for a particular bundle_id (e.g. _efa..._):
+```
+> db.Entity.find({gnosId:{$eq: 'efac875b-faf5-5e0d-b778-0ef411b81cad'}}).limit(10)
+```
+
 ## Release Process
 
 You should follow the hubflow release process.
