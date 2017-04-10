@@ -22,7 +22,7 @@ List a user's (e.g. _beni_'s) access tokens:
 docker exec -it redwood-auth-server 'curl -k https://localhost:8443/users/beni/tokens -u mgmt:pass'
 ```
 
-Revoke an accessToken (e.g. 'ae335...'):
+Revoke an accessToken (e.g. _ae335..._):
 ```
 curl -k -XDELETE https://localhost:8443/tokens/ae335944-37a6-43bb-b71c-7163eb9c2976 -u mgmt:pass
 ```
