@@ -8,8 +8,32 @@
 
 _Note:_ while dcc-metadata-indexer plays a role in the function of redwood, it is not part of dcc-ops/redwood compose setup.
 
+# Administration Guide
+The following should work on dev or prod redwood (as long as you use the right credentials--see _dcc-ops/redwood/.env_).
+
+Create an accessToken for a user (granting the requested scopes):
+```
+dcc-ops/redwood/scripts/createAccessToken.sh
+# see `dcc-ops/redwood/scripts/createAccessToken.sh -h` for more
+```
+
+List a user's (e.g. _beni_'s) access tokens:
+```
+docker exec -it redwood-auth-server 'curl -k https://localhost:8443/users/beni/tokens -u mgmt:pass'
+```
+
+Revoke an accessToken (e.g. 'ae335...'):
+```
+curl -k -XDELETE https://localhost:8443/tokens/ae335944-37a6-43bb-b71c-7163eb9c2976 -u mgmt:pass
+```
+
+Revoke a user's (e.g. _beni_'s) access to all scopes:
+```
+curl -k -XDELETE https://localhost:8444/admin/scope/beni -u admin:secret
+```
+
 # Developer Guide
-For developing dcc-storage, dcc-metadata, dcc-auth, or the redwood glue.
+For developing dcc-storage, dcc-metadata, dcc-auth, or the redwood infrastructure
 
 ## Build Process
 Each constituent redwood server is built into a docker image from one of the above git repositories:
@@ -48,6 +72,43 @@ Find all records for a particular bundle_id (e.g. _efa..._):
 ```
 > db.Entity.find({gnosId:{$eq: 'efac875b-faf5-5e0d-b778-0ef411b81cad'}}).limit(10)
 ```
+
+### redwood-auth-db
+Access tokens and scope storage
+
+Simple connection:
+```
+docker exec -it dcc-auth-db psql -Upostgres -d dcc
+```
+
+User scopes are stored in the authorities table.
+```
+select * from authorities;
+```
+
+OAuth Client information (id, password, scopes, etc) is stored in the oauth_client_details table.
+```
+select * from oauth_client_details;
+```
+
+## A note on credentials
+This guide assumes the default development credentials for the different principals at play in the auth service. These prinicipals, credentials, and their definition locations are listed here.
+  - Postgres (dcc-auth-db)
+    - Database Admin User
+      - Username: postgres (default for postgres image)
+      - Password: password (POSTGRES_PASSWORD environment variable of dcc-auth-db container as defined in docker-compose.yml)
+      - Used for connecting to postgres
+- Auth Service
+  - Auth Service Admin
+    - Username: admin (security.user.name property in dcc-auth-server/src/main/resources/application.yml)
+    - Password: secret (security.user.password property in dcc-auth-server/src/main/resources/application.yml)
+    - Used for making calls to all admin endpoints of auth-server (/admin/* endpoints)
+  - Auth OAuth Management Client
+    - Username: mgmt (defined in postgres://dcc/users:username and postgres://dcc/oauth_client_details:client_id and 
+    - initialized via dcc-auth-db/auth-schema-postgresql.sql)
+    - Password: pass (defined in postgres://dcc/users:password and postgres://dcc/oauth_client_details:client_secret and 
+    - initialized via dcc-auth-db/auth-schema-postgresql.sql)
+    - Used as credentials of OAuth client for making oauth calls to auth-server (/oauth/* endpoints)
 
 ## Release Process
 
