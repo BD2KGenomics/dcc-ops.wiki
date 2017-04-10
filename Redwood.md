@@ -19,17 +19,17 @@ dcc-ops/redwood/scripts/createAccessToken.sh
 
 List a user's (e.g. _beni_'s) access tokens:
 ```
-docker exec -it redwood-auth-server 'curl -k https://localhost:8443/users/beni/tokens -u mgmt:pass'
+docker exec -it redwood-auth-server 'curl http://localhost:8443/users/beni/tokens -u mgmt:pass'
 ```
 
 Revoke an accessToken (e.g. _ae335..._):
 ```
-curl -k -XDELETE https://localhost:8443/tokens/ae335944-37a6-43bb-b71c-7163eb9c2976 -u mgmt:pass
+curl -XDELETE http://localhost:8443/tokens/ae335944-37a6-43bb-b71c-7163eb9c2976 -u mgmt:pass
 ```
 
 Revoke a user's (e.g. _beni_'s) access to all scopes:
 ```
-curl -k -XDELETE https://localhost:8444/admin/scope/beni -u admin:secret
+curl -XDELETE http://localhost:8444/admin/scope/beni -u admin:secret
 ```
 
 # Developer Guide
