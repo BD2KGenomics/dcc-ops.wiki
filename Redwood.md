@@ -13,18 +13,17 @@ The following should work on dev or prod redwood (as long as you use the right c
 
 Create an accessToken for a user (granting the requested scopes):
 ```
-dcc-ops/redwood/scripts/createAccessToken.sh
-# see `dcc-ops/redwood/scripts/createAccessToken.sh -h` for more
+dcc-ops/redwood/admin/bin/redwood token create
 ```
 
-List a user's (e.g. _beni_'s) access tokens:
+List a user's (e.g. _user@ucsc.edu_'s) access tokens:
 ```
-docker exec -it redwood-auth-server 'curl http://localhost:8443/users/beni/tokens -u mgmt:pass'
+dcc-ops/redwood/admin/bin/redwood token list -u user@ucsc.edu
 ```
 
 Revoke an accessToken (e.g. _ae335..._):
 ```
-curl -XDELETE http://localhost:8443/tokens/ae335944-37a6-43bb-b71c-7163eb9c2976 -u mgmt:pass
+dcc-ops/redwood/admin/bin/redwood token revoke ae335944-37a6-43bb-b71c-7163eb9c2976
 ```
 
 Revoke a user's (e.g. _beni_'s) access to all scopes:
