@@ -49,6 +49,16 @@ That builds a tar archive and docker image of the server. For example, in dcc-st
 
 The docker image and tar archive are tagged with the the project version as defined in _pom.xml_.
 
+## Versions
+Redwood in dev mode uses the latest SNAPSHOT version of the redwood server containers (this has to be updated each release). Redwood in prod mode uses the latest non-SNAPSHOT version of the redwood server containers (also updated each release, at least once dcc-ops is ready to use the new version)
+
+## Dev vs. Prod
+Redwood can be run in "dev" or "prod" mode (using _base.yml_ and either _dev.yml_ or _prod.yml_).
+
+Dev mode opens ports on the redwood server containers where the server itself is listening (serving http) as well as remote debugging ports. Dev mode runs a _redwood-nginx_ container that proxies https requests to virtual hosts _{storage|metadata|auth}.redwood.io_ to the corresponding redwood server container. A self-signed certificate is used that accepts requests for _{storage|metadata|auth}.redwood.io_ 
+
+Prod mode adds containers that do daily automatic backup and adds environment variables to signal to the _core-nginx-letsencrypt-companion_ container to obtain the appropriate ssl certificates for each redwood subdomain.
+
 ## Debugging
 You can remote debug the redwood servers as they run in the docker container.
 
