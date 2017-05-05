@@ -59,6 +59,9 @@ Dev mode opens ports on the redwood server containers where the server itself is
 
 Prod mode adds containers that do daily automatic backup and adds environment variables to signal to the _core-nginx-letsencrypt-companion_ container to obtain the appropriate ssl certificates for each redwood subdomain.
 
+### SSL
+The _redwood-{storage|metadata|auth}-server_s serve plain http; SSL termination is done by an upstream reverse proxy (the _redwood-nginx_ container in dev mode and _common-nginx_ in prod mode). In dev mode, the self-signed certificate used was generated from [dcc-ops/common/ssldev](https://github.com/BD2KGenomics/dcc-ops/tree/develop/common/ssldev). New certificates can be generated if you want to add subjectAltNames, etc., but you'll have to add the certificate to the redwood-client dev truststore.
+
 ## Debugging
 You can remote debug the redwood servers as they run in the docker container.
 
