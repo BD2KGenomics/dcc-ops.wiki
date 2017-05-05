@@ -9,7 +9,7 @@
 _Note:_ while dcc-metadata-indexer plays a role in the function of redwood, it is not part of dcc-ops/redwood compose setup.
 
 # Administration Guide
-The following should work on dev or prod redwood (as long as you use the right credentials--see _dcc-ops/redwood/.env_).
+The following should work on dev or prod redwood (as long as you use the right credentials--see _dcc-ops/redwood/.env_ once it's generate by the installer).
 
 Create an accessToken for a user (granting the requested scopes):
 ```
