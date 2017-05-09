@@ -6,6 +6,8 @@
 - Client
   - [dcc-redwood-client](https://github.com/BD2KGenomics/dcc-redwood-client)
 
+Each component is a Spring Boot java application packaged in a jar further packaged in a tar.gz file with the tanuki software wrapper that is extracted into the end docker images. Look in each dcc-{storage|metadata|auth}-server/src/main/resources/application.yml for configuration properties, which can be overridden using [Spring external configuration](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html). The easiest way to do this for the redwood-storage-server is to edit _dcc-ops/redwood/conf/application.storage.properties_.
+
 _Note:_ while dcc-metadata-indexer plays a role in the function of redwood, it is not part of dcc-ops/redwood compose setup.
 
 # Administration Guide
