@@ -15,17 +15,17 @@ The following should work on dev or prod redwood (as long as you use the right c
 
 Create an accessToken for a user (granting the requested scopes):
 ```
-dcc-ops/redwood/admin/bin/redwood token create
+dcc-ops/redwood/cli/bin/redwood token create
 ```
 
 List a user's (e.g. _user@ucsc.edu_'s) access tokens:
 ```
-dcc-ops/redwood/admin/bin/redwood token list -u user@ucsc.edu
+dcc-ops/redwood/cli/bin/redwood token list -u user@ucsc.edu
 ```
 
 Revoke an accessToken (e.g. _ae335..._):
 ```
-dcc-ops/redwood/admin/bin/redwood token revoke ae335944-37a6-43bb-b71c-7163eb9c2976
+dcc-ops/redwood/cli/bin/redwood token revoke ae335944-37a6-43bb-b71c-7163eb9c2976
 ```
 
 Revoke a user's (e.g. _beni_'s) access to all scopes:
@@ -125,6 +125,9 @@ This guide assumes the default development credentials for the different princip
 
 You should follow the hubflow release process.
 
-Once all tests pass and the code is ready for release, update the project version by running `./mvnw versions:set -DnewVersion=1.2.3` (replace '1.2.3' as appropriate). This should be committed on the release branch just before finishing the release.
+Once all tests pass and the code is ready for release, update the project version by running `./mvnw versions:set -DnewVersion=r1.2.3` (replace 'r1.2.3' as appropriate). This should be committed on the release branch just before finishing the release.
 
-Then finish the release with hubflow and update the project version to the next SNAPSHOT (e.g. `./mvnw versions:set -DnewVersion=1.2.4-SNAPSHOT` with '1.2.4' replaced as appropriate).
+Then finish the release with hubflow and update the project version to the next SNAPSHOT (e.g. `./mvnw versions:set -DnewVersion=r1.2.4-SNAPSHOT` with 'r1.2.4' replaced as appropriate).
+
+### Version Numbers
+Version numbers are prefixed by an 'r' to distinguish them from ICGC builds. Try to follow semantic versioning.
