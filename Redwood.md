@@ -15,8 +15,9 @@ The following should work on dev or prod redwood (as long as you use the right c
 
 Create an accessToken for a user (granting the requested scopes):
 ```
-dcc-ops/redwood/cli/bin/redwood token create
+dcc-ops/redwood/cli/bin/redwood token create -u "beran@ucsc.edu" -s "aws.PROJECT.upload aws.PROJECT.download"
 ```
+(`-u` should be an email address and `-s` should be scopes)
 
 List a user's (e.g. _user@ucsc.edu_'s) access tokens:
 ```
