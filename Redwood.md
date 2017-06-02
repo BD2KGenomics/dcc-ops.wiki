@@ -13,11 +13,20 @@ _Note:_ while dcc-metadata-indexer plays a role in the function of redwood, it i
 # Administration Guide
 The following should work on dev or prod redwood (as long as you use the right credentials--see _dcc-ops/redwood/.env_ once it's generate by the installer).
 
-Create an accessToken for a user (granting the requested scopes):
+See the current projects tracked by redwood:
 ```
-dcc-ops/redwood/cli/bin/redwood token create -u "beran@ucsc.edu" -s "aws.PROJECT.upload aws.PROJECT.download"
+dcc-ops/redwood/cli/bin/redwood project list
 ```
-(`-u` should be an email address and `-s` should be scopes)
+
+Register a new project (e.g. _FOO_BAR_) for redwood to track:
+```
+dcc-ops/redwood/cli/bin/redwood project create FOO_BAR
+```
+
+Create an accessToken for a user (e.g. giving user _user@ucsc.edu_ upload/download permission on project _FOO_BAR_):
+```
+dcc-ops/redwood/cli/bin/redwood token create -u "user@ucsc.edu" -s "aws.FOO_BAR.upload aws.FOO_BAR.download"
+```
 
 List a user's (e.g. _user@ucsc.edu_'s) access tokens:
 ```
