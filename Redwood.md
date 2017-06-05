@@ -73,11 +73,17 @@ The docker image and tar archive are tagged with the the project version as defi
 Redwood in dev mode uses the latest SNAPSHOT version of the redwood server containers (this has to be updated each release). Redwood in prod mode uses the latest non-SNAPSHOT version of the redwood server containers (also updated each release, at least once dcc-ops is ready to use the new version)
 
 ## Dev vs. Prod
-Redwood can be run in "dev" or "prod" mode (using _base.yml_ and either _dev.yml_ or _prod.yml_).
+Redwood can be run in "dev" or "prod" mode (using _base.yml_ and either _dev.yml_ or _prod.yml_). Use `redwood up -d` or `redwood up` respectively.
 
 Dev mode opens ports on the redwood server containers where the server itself is listening (serving http) as well as remote debugging ports. Dev mode runs a _redwood-nginx_ container that proxies https requests to virtual hosts _{storage|metadata|auth}.redwood.io_ to the corresponding redwood server container. A self-signed certificate is used that accepts requests for _{storage|metadata|auth}.redwood.io_. It can was generated and can be regenerated (e.g. with new subjectAltNames) from [dcc-ops/common/ssldev](https://github.com/BD2KGenomics/dcc-ops/tree/develop/common/ssldev). However, you'll have to add the new certificate to the redwood-client dev truststore.
 
 Prod mode adds containers that do daily automatic backup and adds environment variables to signal to the _core-nginx-letsencrypt-companion_ container to obtain the appropriate ssl certificates for each redwood subdomain.
+
+## Run Client Against Local Instance
+If running dev redwood locally, you can 
+```
+docker run --rm -it --net redwood_internal --link redwood-nginx:metadata.redwood.io --link redwood-nginx:storage.redwood.io -e ACCESS_TOKEN=$(redwood token create) -e REDWOOD_ENDPOINT=redwood.io -v $(pwd):/data quay.io/ucsc_cgl/redwood-client:1.1.1 bash
+```
 
 ## Debugging
 You can remote debug the redwood servers as they run in the docker container.
