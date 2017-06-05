@@ -99,7 +99,7 @@ $ docker exec -it redwood-metadata-db mongo dcc-metadata
 
 Find all records for a particular bundle_id (e.g. _efa..._):
 ```
-> db.Entity.find({gnosId:{$eq: 'efac875b-faf5-5e0d-b778-0ef411b81cad'}}).limit(10)
+> db.Entity.find({gnosId: 'efac875b-faf5-5e0d-b778-0ef411b81cad'}).limit(10)
 ```
 
 ### redwood-auth-db
