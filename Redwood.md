@@ -26,6 +26,11 @@ Register a new project (e.g. _FOO_BAR_) for redwood to track:
 dcc-ops/redwood/cli/bin/redwood project create FOO_BAR
 ```
 
+List all access tokens:
+```
+dcc-ops/redwood/cli/bin/redwood token list | jq
+```
+
 Create an accessToken for a user (e.g. giving user _user@ucsc.edu_ upload/download permission on project _FOO_BAR_):
 ```
 dcc-ops/redwood/cli/bin/redwood token create -u "user@ucsc.edu" -s "aws.FOO_BAR.upload aws.FOO_BAR.download"
