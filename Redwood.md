@@ -51,6 +51,9 @@ Revoke a user's (e.g. _beni_'s) access to all scopes:
 curl -XDELETE http://localhost:8444/admin/scope/beni -u admin:secret
 ```
 
+# Updating Production Redwood
+For changes that don't involve a schema or infrastructure change (and only require pulling a new docker image), you can make a dcc-ops release that pins a more recent release version of the redwood servers in _prod.yml_. Then on the production server run `docker-compose -f base.yml -f prod.yml down; docker-compose -f base.yml -f prod.yml up`. You'll see warnings about the _redwood_internal_ network not being removed because it still has active endpoints and warnings about orphan containers existing; this is because redwood-{auth|metadata}-{db|backup} stay running and is a good thing.
+
 # Developer Guide
 For developing dcc-storage, dcc-metadata, dcc-auth, or the redwood infrastructure
 
