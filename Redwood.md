@@ -86,11 +86,15 @@ docker run --rm -it --net redwood_internal --link redwood-nginx:metadata.redwood
 ```
 
 ## Debugging
+### Server
 You can remote debug the redwood servers as they run in the docker container.
 
 To do this, `exec` into the container, `cd $(which dcc-storage-server)/../conf`, edit the _wrapper.conf_ file to specify java remote debugging options (_-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=n_), and restart the java process with `dcc-storage-server restart`. Similar steps work for _dcc-auth_ and _dcc-metadata_.
 
-Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the container's port 8000 and start a remote debugging session in your ide pointing to that port.
+Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the container's port 8000 and start a remote debugging session in your IDE pointing to that port.
+
+### Client
+You can remote debug the client more easily: `docker run ... bash` a client container with `-p 8000:8000` then execute `export JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=y` before uploading or downloading as usual. Then you'll be able to start a remote debugging session from your IDE to localhost:8000.
 
 ## Inspect the databases
 All redwood state is stored in the configured S3 bucket, the redwood-auth-db, and the redwood-metadata-db
