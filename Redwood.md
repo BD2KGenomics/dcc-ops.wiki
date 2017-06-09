@@ -99,6 +99,8 @@ Then check _dcc-ops/redwood/dev.yml_ to see which host port maps to the containe
 ### Client
 You can remote debug the client more easily: `docker run ... bash` a client container with `-p 8000:8000` then execute `export JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,address=8000,suspend=y` before uploading or downloading as usual. Then you'll be able to start a remote debugging session from your IDE to localhost:8000.
 
+You can also run the client with log level "DEBUG" (instead of the "INFO" default) by editing _/dcc/icgc-storage-client/conf/logback.xml_.
+
 ## Inspect the databases
 All redwood state is stored in the configured S3 bucket, the redwood-auth-db, and the redwood-metadata-db
 
