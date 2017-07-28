@@ -37,11 +37,13 @@ provisioner:
 9. Create a new Remote Java Application configuration
 10. Click on the Connect tab
 11. Configure the remote application's details:
+
 *Connection Type: Standard (Socket Attach)
 *Project: 'consonance-arch' (name you gave to the Java project for consonance-arch)
 *Host: ip address of the machine where the provisioner Docker container is running
 *Port: 8000
 *check 'Allow Termination of remote VM'
+
 12. If you would like to have this launch configuration in your favorites menu click on the Common tab
 and check the configuration in the 'Display in favorites menu' box
 13. Click on the down arrow next to the bug and select your debug configuration with the yellow arrow 
