@@ -37,6 +37,7 @@ provisioner:
 9. Create a new Remote Java Application configuration
 10. Click on the Connect tab
 11. Configure the remote application's details:
+
 *Connection Type: Standard (Socket Attach)
 *Project: 'consonance-arch' (name you gave to the Java project for consonance-arch)
 *Host: ip address of the machine where the provisioner Docker container is running
