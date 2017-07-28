@@ -26,12 +26,19 @@ provisioner:
 3. Build and start running the provisioner by running install_bootstrap.sh
 4. Using the AWS console in the security group of the machine where the provisioner container is running open the same port number you added to the provisioner in docker-compose.yml to your ip address from which you will be using the debugger. 
 
-5. Start Eclipse
+5. Clone the Consonance project onto the machine where you will debug
+
+`git clone https://github.com/Consonance/consonance.git`
+
+6. Create a project for the consonance-arch source code
+5. Start Eclipse on the machine where you want to remotely debug 
 6. Go to Run -> Debug Configurations
 7. Create a new Remote Java Application configuration
 8. Click on the Connect tab
 9. Configure the remote application's details:
 Connection Type: Standard (Socket Attach)
+Project: 'consonance-arch' (name you gave to the Java project for consonance-arch)
+Host: ip address of the machine where the provisioner Docker container is running
 Port: 8000
 check 'Allow Termination of remote VM'
 10. If you would like to have this launch configuration in your favorites menu click on the Common tab
